@@ -1,0 +1,29 @@
+<section class="dashboard">
+  <p class="eyebrow">OPERATIONS OVERVIEW</p>
+  <h1>Welcome to RoutePulse</h1>
+  <p>Your delivery operations dashboard is ready.</p>
+
+  <div class="metrics">
+    <article>
+      <span>ACTIVE DELIVERIES</span>
+      <strong>{{ store.activeDeliveries() }}</strong>
+    </article>
+
+    <article>
+      <span>COMPLETED TODAY</span>
+      <strong>{{ store.completedToday() }}</strong>
+    </article>
+
+    <article>
+      <span>AVAILABLE DRIVERS</span>
+      <strong>{{ store.availableDrivers() }}</strong>
+    </article>
+
+    <article>
+      <span>REVENUE TODAY</span>
+      <strong>
+        {{ store.revenueToday() | currency: 'LKR' : 'symbol-narrow' : '1.0-0' }}
+      </strong>
+    </article>
+  </div>
+</section>

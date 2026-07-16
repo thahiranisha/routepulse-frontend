@@ -1,0 +1,167 @@
+<main class="auth-page">
+  <section class="brand-panel">
+    <a class="brand" routerLink="/login" aria-label="RoutePulse home">
+      <span class="brand-logo">RP</span>
+
+      <span>
+        <strong>RoutePulse</strong>
+        <small>Smart delivery operations</small>
+      </span>
+    </a>
+
+    <div class="brand-content">
+      <span class="eyebrow">DELIVERY INTELLIGENCE</span>
+
+      <h1>Keep every delivery moving.</h1>
+
+      <p>
+        Monitor routes, coordinate drivers, and manage your entire delivery
+        operation from one place.
+      </p>
+
+      <div class="benefits">
+        <div class="benefit">
+          <span class="benefit-icon">✓</span>
+          <span>Real-time delivery visibility</span>
+        </div>
+
+        <div class="benefit">
+          <span class="benefit-icon">✓</span>
+          <span>Faster route coordination</span>
+        </div>
+
+        <div class="benefit">
+          <span class="benefit-icon">✓</span>
+          <span>Secure access for your team</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="brand-footer">Reliable operations. Better deliveries.</p>
+  </section>
+
+  <section class="form-panel">
+    <div class="auth-card">
+      <div class="mobile-brand">
+        <span class="brand-logo">RP</span>
+        <strong>RoutePulse</strong>
+      </div>
+
+      <header class="form-header">
+        <span class="welcome-label">WELCOME BACK</span>
+        <h2>Sign in to your account</h2>
+        <p>Enter your details to access your RoutePulse workspace.</p>
+      </header>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()" novalidate>
+        <div class="form-field">
+          <label for="email">Email address</label>
+
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="name@company.com"
+            autocomplete="email"
+            [class.invalid]="
+              loginForm.controls.email.invalid &&
+              (loginForm.controls.email.touched || submitted())
+            "
+          />
+
+          @if (
+            loginForm.controls.email.hasError('required') &&
+            (loginForm.controls.email.touched || submitted())
+            ) {
+            <small class="error-message">Email address is required.</small>
+          } @else if (
+            loginForm.controls.email.hasError('email') &&
+            (loginForm.controls.email.touched || submitted())
+            ) {
+            <small class="error-message">
+              Enter a valid email address.
+            </small>
+          }
+        </div>
+
+        <div class="form-field">
+          <div class="label-row">
+            <label for="password">Password</label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <div class="password-wrapper">
+            <input
+              id="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              [class.invalid]="
+                loginForm.controls.password.invalid &&
+                (loginForm.controls.password.touched || submitted())
+              "
+            />
+
+            <button
+              class="password-toggle"
+              type="button"
+              (click)="togglePassword()"
+              [attr.aria-label]="
+                showPassword() ? 'Hide password' : 'Show password'
+              "
+            >
+              {{ showPassword() ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+
+          @if (
+            loginForm.controls.password.hasError('required') &&
+            (loginForm.controls.password.touched || submitted())
+            ) {
+            <small class="error-message">Password is required.</small>
+          } @else if (
+            loginForm.controls.password.hasError('minlength') &&
+            (loginForm.controls.password.touched || submitted())
+            ) {
+            <small class="error-message">
+              Password must contain at least 8 characters.
+            </small>
+          }
+        </div>
+
+        <label class="remember-option">
+          <input type="checkbox" formControlName="rememberMe" />
+          <span>Keep me signed in</span>
+        </label>
+
+        <button class="primary-button" type="submit">
+          Sign in
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+
+      <div class="divider">
+        <span>or continue with</span>
+      </div>
+
+      <button
+        class="google-button"
+        type="button"
+        (click)="continueWithGoogle()"
+      >
+        <span class="google-logo">G</span>
+        Continue with Google
+      </button>
+
+      @if (message()) {
+        <p class="information-message">{{ message() }}</p>
+      }
+
+      <p class="signup-text">
+        Don’t have an account?
+        <a routerLink="/signup">Create an account</a>
+      </p>
+    </div>
+  </section>
+</main>

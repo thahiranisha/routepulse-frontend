@@ -1,0 +1,57 @@
+.dashboard {
+  padding: 30px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #15769c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+h1 {
+  margin: 6px 0;
+  font-size: 30px;
+}
+
+.dashboard > p:last-of-type {
+  color: #78909f;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+
+  article {
+    padding: 20px;
+    border: 1px solid #dbe7ed;
+    border-radius: 12px;
+    background: white;
+  }
+
+  span,
+  strong {
+    display: block;
+  }
+
+  span {
+    color: #7e95a3;
+    font-size: 9px;
+    font-weight: 800;
+  }
+
+  strong {
+    margin-top: 8px;
+    color: #17354b;
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 950px) {
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

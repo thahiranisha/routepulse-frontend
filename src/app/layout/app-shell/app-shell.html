@@ -1,0 +1,63 @@
+<div class="application-shell">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/dashboard">
+      <span class="brand-logo">R</span>
+
+      <span>
+        <strong>RoutePulse</strong>
+        <small>Operations Center</small>
+      </span>
+    </a>
+
+    <p class="navigation-label">WORKSPACE</p>
+
+    <nav>
+      @for (item of navigation; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="active"
+        >
+          <span class="navigation-icon">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="system-status">
+      <span class="status-indicator"></span>
+
+      <div>
+        <strong>All systems operational</strong>
+        <small>API · Kafka · Redis</small>
+      </div>
+    </div>
+
+    <div class="user-profile">
+      <span class="avatar">NM</span>
+
+      <span>
+        <strong>Nisha</strong>
+        <small>Operations admin</small>
+      </span>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <label class="search">
+        <span>⌕</span>
+        <input
+          type="search"
+          placeholder="Search deliveries or drivers"
+        />
+      </label>
+
+      <div class="service-area">
+        <small>Service area</small>
+        <strong>Colombo Central</strong>
+      </div>
+    </header>
+
+    <router-outlet />
+  </main>
+</div><p>app-shell works!</p>
